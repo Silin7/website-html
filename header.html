@@ -1,0 +1,51 @@
+<template>
+  <header>
+    <div class="container nav">
+      <div class="logo">Catalyst</div>
+      <div class="menu">
+        <a href="#">Products</a>
+        <a href="#">Solutions</a>
+        <a href="#">Resources</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+  </header>
+</template>
+
+<script>
+  export default {
+    name: 'AppHeader'
+  }
+</script>
+
+<style scoped>
+  header {
+    background: #fff;
+    border-bottom: 1px solid #eee;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+  }
+
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 70px;
+  }
+
+  .logo {
+    font-size: 22px;
+    font-weight: bold;
+    color: #222;
+  }
+
+  .menu {
+    display: flex;
+    gap: 30px;
+  }
+
+  .menu a:hover {
+    color: #409eff;
+  }
+</style>

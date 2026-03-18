@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catalyst Fence - Clone</title>
+
+  <!-- Vue 3 -->
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+  <!-- Element Plus -->
+  <link rel="stylesheet" href="https://unpkg.com/element-plus/dist/index.css" />
+  <script src="https://unpkg.com/element-plus"></script>
+
+  <!-- FontAwesome v4 -->
+  <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+
+  <!-- jQuery (最新稳定版) -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+  <style>
+    /* ====== 全局样式 ====== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .container {
+      width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* ====== Header ====== */
+    header {
+      background: #fff;
+      border-bottom: 1px solid #eee;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 70px;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+      color: #222;
+    }
+
+    .menu {
+      display: flex;
+      gap: 30px;
+    }
+
+    .menu a:hover {
+      color: #409eff;
+    }
+
+    /* ====== Hero ====== */
+    .hero {
+      height: 600px;
+      background: url('https://images.unsplash.com/photo-1503387762-592deb58ef4e') center/cover no-repeat;
+      color: #fff;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-content {
+      max-width: 600px;
+    }
+
+    .hero h1 {
+      font-size: 48px;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      margin-bottom: 30px;
+    }
+
+    /* ====== Section ====== */
+    section {
+      padding: 80px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+      font-size: 32px;
+    }
+
+    /* ====== 产品卡片 ====== */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    .card {
+      border: 1px solid #eee;
+      border-radius: 10px;
+      overflow: hidden;
+      transition: 0.3s;
+      background: #fff;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .card-body {
+      padding: 20px;
+    }
+
+    /* ====== 优势区 ====== */
+    .features {
+      background: #f7f9fc;
+    }
+
+    .feature-list {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .feature-item {
+      text-align: center;
+      flex: 1;
+    }
+
+    .feature-item i {
+      font-size: 40px;
+      color: #409eff;
+      margin-bottom: 15px;
+    }
+
+    /* ====== CTA ====== */
+    .cta {
+      background: #409eff;
+      color: #fff;
+      text-align: center;
+    }
+
+    /* ====== 响应式 ====== */
+    @media (max-width: 768px) {
+      .container {
+        width: 90%;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .feature-list {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="app">
+    <div id="app-header"></div>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-content">
+        <h1>Modern Fence Solutions</h1>
+        <p>Stylish, durable and low maintenance fencing systems.</p>
+        <el-button type="primary" size="large">Explore Products</el-button>
+      </div>
+    </section>
+
+    <!-- 产品 -->
+    <section>
+      <div class="container">
+        <h2 class="section-title">Our Products</h2>
+        <div class="grid">
+          <div class="card" v-for="item in products" :key="item.title">
+            <img :src="item.img" />
+            <div class="card-body">
+              <h3>{{ item.title }}</h3>
+              <p>{{ item.desc }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 优势 -->
+    <section class="features">
+      <div class="container">
+        <h2 class="section-title">Why Choose Us</h2>
+        <div class="feature-list">
+          <div class="feature-item">
+            <i class="fa fa-shield"></i>
+            <h3>Durable</h3>
+            <p>Long-lasting materials</p>
+          </div>
+          <div class="feature-item">
+            <i class="fa fa-leaf"></i>
+            <h3>Eco Friendly</h3>
+            <p>Sustainable design</p>
+          </div>
+          <div class="feature-item">
+            <i class="fa fa-cogs"></i>
+            <h3>Easy Install</h3>
+            <p>Simple installation</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+      <div class="container">
+        <h2>Start Your Project Today</h2>
+        <el-button type="warning">Get Started</el-button>
+      </div>
+    </section>
+
+    <div id="app-footer"></div>
+
+  </div>
+
+  <script>
+    const { createApp } = Vue;
+
+    createApp({
+      data() {
+        return {
+          products: [
+            {
+              title: 'Horizontal Fence',
+              desc: 'Modern horizontal style fence',
+              img: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c'
+            },
+            {
+              title: 'Vinyl Fence',
+              desc: 'Low maintenance fencing',
+              img: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c'
+            },
+            {
+              title: 'Privacy Fence',
+              desc: 'High privacy solutions',
+              img: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c'
+            }
+          ]
+        }
+      },
+      mounted() {
+        console.log("组件挂载完成");
+      }
+    }).use(ElementPlus).mount('#app');
+  </script>
+
+</body>
+
+</html>
