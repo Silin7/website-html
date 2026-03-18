@@ -189,7 +189,18 @@
 
 <body>
   <div id="app">
-    <div id="app-header"></div>
+    <!-- Header -->
+    <header>
+      <div class="container nav">
+        <div class="logo">Catalyst</div>
+        <div class="menu">
+          <a href="#">Products</a>
+          <a href="#">Solutions</a>
+          <a href="#">Resources</a>
+          <a href="#">Contact</a>
+        </div>
+      </div>
+    </header>
 
     <!-- Hero -->
     <section class="hero">
@@ -248,39 +259,51 @@
       </div>
     </section>
 
-    <div id="app-footer"></div>
+    <!-- Footer -->
+    <footer>
+      <div class="container footer-grid">
+        <div>© 2026 Catalyst Clone</div>
+        <div>
+          <i class="fa fa-facebook"></i>
+          <i class="fa fa-twitter"></i>
+        </div>
+      </div>
+    </footer>
 
   </div>
 
   <script>
-    const { createApp } = Vue;
+    const {
+      createApp
+    } = Vue;
 
     createApp({
+      mounted() {
+        console.log("组件挂载完成");
+      },
       data() {
         return {
-          products: [
-            {
-              title: 'Horizontal Fence',
-              desc: 'Modern horizontal style fence',
-              img: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c'
-            },
-            {
-              title: 'Vinyl Fence',
-              desc: 'Low maintenance fencing',
-              img: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c'
-            },
-            {
-              title: 'Privacy Fence',
-              desc: 'High privacy solutions',
-              img: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c'
-            }
+          products: [{
+            title: 'Horizontal Fence',
+            desc: 'Modern horizontal style fence',
+            img: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c'
+          },
+          {
+            title: 'Vinyl Fence',
+            desc: 'Low maintenance fencing',
+            img: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c'
+          },
+          {
+            title: 'Privacy Fence',
+            desc: 'High privacy solutions',
+            img: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c'
+          }
           ]
         }
       },
-      mounted() {
-        console.log("组件挂载完成");
-      }
-    }).use(ElementPlus).mount('#app');
+    })
+      .use(ElementPlus)
+      .mount('#app');
   </script>
 
 </body>
